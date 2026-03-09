@@ -11,6 +11,8 @@ async function nativeTrigger(el, type, options = {}) {
             return nativeInput({ el, options });
         case 'keyboard':
             return nativeKeyboard({ el, options });
+        case 'slide': // 新增滑动事件
+            return nativeSlide({ el, options });
         default:
             console.warn('Unknown event type');
     }
@@ -108,7 +110,7 @@ function autoClickAfterClick(){
             await sleep(50); // 额外间隔，提升稳定性
         }
         console.log('===== 定时自动点击执行完成 =====');
-    }, 100000);
+    }, 1000*1);
 
     // 提示信息
     console.log('✅ 自动点击功能已启动：');
